@@ -61,6 +61,10 @@ The limited reputation data could be attributed to the age of the domain and may
 
 The warning was reproduced and a screenshot was collected as supporting evidence before proceeding with the final assessment.
 
+<img src="Evidence/Facebook-Security-Warning.jpg" alt="Facebook Security Warning" width="350">
+
+*Figure 1: Facebook security warning displayed when attempting to access the advertised website.*
+
 ### URLScan.io Analysis
 
 The remote scan returned the following results:
@@ -83,11 +87,19 @@ Both IP addresses were associated with Cloudflare's network. The only external d
 
 The scan also identified an HTTP-to-HTTPS upgrade on the same domain. No suspicious redirects or external connections were observed during the scan.
 
+<img src="Evidence/URLScan-01.png" alt="URLScan Investigation Summary" width="750">
+
+*Figure 2: URLScan.io investigation summary.*
+
+<img src="Evidence/URLScan-06.png" alt="URLScan HTTP Transaction Analysis" width="750">
+
+*Figure 3: HTTP transactions showing requested resources, response codes, and destination IP addresses.*
+
 ### VirusTotal Analysis
 
 The URL was submitted to VirusTotal to check for known associations with malware, phishing, and other malicious activity.
 
-No malicious or suspicious classifications were observed in the results reviewed. Several security vendors had not yet classified the URL.
+VirusTotal returned a detection score of 0/93. Of the 93 security vendors, 58 classified the URL as clean and 35 returned unrated results. No vendors classified the URL as malicious or suspicious.
 
 Security vendors reporting clean results included:
 
@@ -100,6 +112,14 @@ Security vendors reporting clean results included:
 - PhishTank
 
 These results reduced the initial level of suspicion. However, the absence of detections does not guarantee that a website is safe, particularly when investigating a recently registered domain with limited reputation data.
+
+<img src="Evidence/VirusTotal-03.png" alt="VirusTotal Detection Results" width="750">
+
+*Figure 4: VirusTotal detection score of 0/93 and individual security vendor classifications.*
+
+<img src="Evidence/VirusTotal-04.png" alt="VirusTotal Vendor Classifications" width="750">
+
+*Figure 5: Additional security vendor results showing clean and unrated classifications.*
 
 ## Risk Assessment
 
@@ -138,3 +158,9 @@ Further verification of the business and its services is recommended before prov
 
 - [URLScan.io Investigation Report](https://urlscan.io/result/01a223c5-cc5d-7526-9205-d94859482ba5/)
 - [VirusTotal Investigation Report](https://www.virustotal.com/gui/url/16cfeeffbe7910c0b921cf2be121e716fdea29f6919d9bec0bddeb455b0cfbce/detection)
+
+### Evidence Collection
+
+A total of 17 screenshots were collected during the investigation. Selected screenshots are displayed throughout this report, with the complete collection available in the evidence directory.
+
+[View Complete Evidence Collection](Evidence/)
