@@ -46,3 +46,27 @@ The investigation included email header analysis, IP and domain reputation check
 | Ultimate campaign objective | Unconfirmed |
 
 ---
+
+## Initial Email Analysis
+
+The email was identified during a review of my personal inbox. It advertised a Thanksgiving giveaway using Walmart branding and offered recipients a chance to win a $500 gift card.
+
+Several suspicious characteristics were identified during the initial inspection:
+
+- The sender used a personal Gmail address rather than an official Walmart domain.
+- The sender's display name had no apparent association with Walmart.
+- The subject line, "Re: thank you," gave the appearance of an existing email conversation.
+- The email used a generic greeting rather than addressing the recipient by name.
+- Walmart branding was used to establish credibility.
+- The promise of a $500 gift card provided a financial incentive to interact with the email.
+- Language such as "Don't miss out" was used to create a sense of urgency.
+
+These characteristics were consistent with social engineering techniques commonly associated with phishing campaigns.
+
+### Evidence Collection and Handling
+
+The original email was downloaded from Gmail as an EML file for static analysis. A preliminary scan was performed using Microsoft Defender, which reported no detected threats.
+
+The absence of malware detections did not establish that the email was safe, as phishing campaigns do not necessarily require malicious attachments or executable files.
+
+The original email was examined without opening its embedded hyperlinks directly. Personal information and potentially recipient-specific tracking identifiers were excluded from publicly shared evidence and external URL submissions where applicable.
