@@ -63,6 +63,10 @@ Several suspicious characteristics were identified during the initial inspection
 
 These characteristics were consistent with social engineering techniques commonly associated with phishing campaigns.
 
+![Original phishing email](Evidence/Initial-Email.png)
+
+*Figure 1: Original email displaying Walmart branding, a $500 gift card incentive, and an unrelated sender address.*
+
 ### Evidence Collection and Handling
 
 The original email was downloaded from Gmail as an EML file for static analysis. A preliminary scan was performed using Microsoft Defender, which reported no detected threats.
@@ -70,3 +74,7 @@ The original email was downloaded from Gmail as an EML file for static analysis.
 The absence of malware detections did not establish that the email was safe, as phishing campaigns do not necessarily require malicious attachments or executable files.
 
 The original email was examined without opening its embedded hyperlinks directly. Personal information and potentially recipient-specific tracking identifiers were excluded from publicly shared evidence and external URL submissions where applicable.
+
+![Microsoft Defender scan results](Evidence/Defender-Scan.png)
+
+*Figure 2: Microsoft Defender custom scan completed with no threats detected. The absence of malware detections does not rule out phishing activity.*
