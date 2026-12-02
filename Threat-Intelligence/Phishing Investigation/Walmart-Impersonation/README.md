@@ -487,3 +487,10 @@ flowchart TD
     J -.-> L[Ultimate Destination or Objective Unconfirmed]
     K -.-> L
 ```
+    J -.-> L
+    K -.-> L
+```
+
+*Figure 28: Reconstructed phishing campaign flow based on email header analysis, HTTP transactions, and manual examination of JavaScript redirect behavior. Recipient interaction and successful external redirection were not observed, and the ultimate campaign objective remains unconfirmed.*
+
+---
