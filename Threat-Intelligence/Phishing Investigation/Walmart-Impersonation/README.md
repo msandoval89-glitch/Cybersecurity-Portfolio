@@ -487,10 +487,95 @@ flowchart TD
     J -.-> L[Ultimate Destination or Objective Unconfirmed]
     K -.-> L
 ```
-    J -.-> L
-    K -.-> L
-```
 
 *Figure 28: Reconstructed phishing campaign flow based on email header analysis, HTTP transactions, and manual examination of JavaScript redirect behavior. Recipient interaction and successful external redirection were not observed, and the ultimate campaign objective remains unconfirmed.*
 
 ---
+
+## Indicators of Compromise (IOCs)
+
+The following indicators were identified through email header analysis, IP and domain reputation checks, automated URL scanning, and manual examination of HTTP response bodies.
+
+All domains and IP addresses have been defanged to prevent accidental interaction with potentially malicious infrastructure.
+
+| Indicator | Type | Observed Role | Assessment |
+| --- | --- | --- | --- |
+| `16[.]192[.]199[.]0` | IPv4 Address | SMTP submission infrastructure | Associated infrastructure |
+| `mail[.]rcavoneqcqcxil[.]me` | Hostname | SMTP hostname identified in email headers | Suspicious |
+| `tloplquvrfalmqk[.]github[.]io` | Subdomain | Intermediate redirect hosting | Suspicious |
+| `tloplquvrfalmqk[.]github[.]io/atyhdsdfvbnqx/1.html` | URL | Dynamic JavaScript redirect | Phishing-associated |
+| `tloplquvrfalmqk[.]github[.]io/atyhdsdfvbnqx/2.html` | URL | Predefined JavaScript redirect | Phishing-associated |
+| `www[.]wevlin[.]com` | Domain | External redirect destination | Suspicious |
+| `www[.]elvisk[.]com` | Domain | External redirect destination | Flagged for phishing |
+| `185[.]53[.]179[.]149` | IPv4 Address | Recorded DNS resolution for elvisk | Associated infrastructure |
+
+### Supporting Infrastructure
+
+The following IP addresses were identified during DNS and HTTP transaction analysis.
+
+| IP Address | Associated Infrastructure |
+| --- | --- |
+| `185[.]199[.]108[.]153` | GitHub Pages / Fastly |
+| `185[.]199[.]109[.]153` | GitHub Pages / Fastly |
+| `185[.]199[.]110[.]153` | GitHub Pages / Fastly |
+| `185[.]199[.]111[.]153` | GitHub Pages / Fastly |
+| `104[.]21[.]12[.]98` | Cloudflare / wevlin |
+| `172[.]67[.]173[.]26` | Historical DNS resolution for elvisk |
+| `104[.]21[.]63[.]237` | Historical DNS resolution for elvisk |
+
+These IP addresses are documented for investigative context rather than classified as independently malicious indicators. Several belong to shared hosting or content delivery infrastructure that may also support legitimate websites.
+
+Blocking entire hosting providers or shared IP addresses based solely on their association with this investigation could result in unintended disruption of legitimate services.
+
+---
+
+## Final Assessment
+
+**Classification:** Phishing - High Confidence
+
+The evidence collected throughout this investigation supports the classification of the email as a phishing attempt impersonating Walmart. The use of a fraudulent gift card giveaway, an unrelated sender address, and a misleading subject line provided the initial indications of phishing.
+
+Further examination identified inconsistencies within the email headers, unrelated content within the email source, and the use of GitHub Pages to host intermediate redirect pages.
+
+Although SPF, DKIM, and DMARC authentication passed, these results did not establish that the sender was affiliated with Walmart or that the contents of the email were legitimate.
+
+Automated URL analysis provided limited indications of malicious activity. However, manual examination of the HTTP response bodies identified two external redirect destinations, one of which was explicitly classified as phishing by multiple security vendors.
+
+The combined evidence supports a high-confidence phishing classification. However, the ultimate objective of the campaign remains unconfirmed.
+
+## Recommended Mitigation and Response
+
+If this email were identified within an organizational environment, the following actions would be recommended:
+
+- Quarantine the original email.
+- Search available email logs for additional messages containing the identified sender address, subject line, or campaign-specific URLs.
+- Block confirmed malicious URLs and evaluate associated domains for targeted blocking.
+- Review DNS, proxy, and endpoint logs for potential communication with the identified external destinations.
+- Identify whether any recipients interacted with the embedded hyperlinks.
+- If recipient interaction is confirmed, determine whether credentials or personal information may have been submitted.
+- Reset affected credentials and revoke active sessions if credential exposure is identified.
+- Report the phishing activity to the appropriate hosting providers.
+- Preserve the original email and collected evidence for further investigation.
+
+Blocking shared infrastructure associated with Amazon, GitHub Pages, Fastly, or Cloudflare is not recommended without additional evidence of malicious activity specific to those resources.
+
+## Investigation Limitations
+
+Several limitations were identified during this investigation:
+
+- The original email was received approximately five weeks before the investigation was conducted. Infrastructure and reputation information may have changed during that period.
+- Potentially recipient-specific URL fragment values were excluded from external URL submissions.
+- Automated scans did not complete the intended external redirects.
+- Restrictions associated with a newly created urlscan.io account prevented additional scans from being conducted.
+- Some security vendors had not classified the investigated IP addresses, domains, or URLs.
+- Some external destination reputation results were based on previously collected analysis rather than newly completed scans.
+- The ultimate landing page and campaign objective could not be confirmed.
+- The identity and physical location of the individual or group responsible could not be established.
+
+No credentials or personal information were submitted to the identified websites during the investigation.
+
+---
+
+**Investigation Status:** Complete
+
+**Final Classification:** Phishing - High Confidence
