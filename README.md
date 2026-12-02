@@ -24,6 +24,20 @@ Investigated a potentially suspicious website after receiving a security warning
 
 **Tools Used:** VirusTotal, URLScan.io, ChatGPT
 
+#### [Phishing Email Investigation - Walmart Impersonation](Threat-Intelligence/Phishing%20Investigation/Walmart-Impersonation/README.md)
+
+A real-world phishing email investigation involving Walmart impersonation, email header and authentication analysis, SMTP infrastructure identification, domain and IP reputation analysis, and manual examination of JavaScript redirects.
+
+**Skills Demonstrated:**
+- Identified two external redirect destinations through HTTP response analysis.
+- Investigated potential spam-filter evasion techniques.
+- Reconstructed the intended campaign attack flow.
+- Documented indicators of compromise (IOCs), mitigation recommendations, and investigative limitations.
+
+**Tools Used:** Gmail, Microsoft Defender, VirusTotal, AbuseIPDB, IPinfo, URLScan.io, ChatGPT
+
+**Final Classification:** Phishing - High Confidence
+
 ## Technical Skills
 
 - Network security and configuration
